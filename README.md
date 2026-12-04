@@ -153,6 +153,7 @@ streamlit run evals/app.py
 
 | # | Guide | What it covers |
 |---|-------|---------------|
+| 00 | [Complete Project Guide](DOCS/00_COMPLETE_PROJECT_GUIDE.md) | Full end-to-end architecture, lifecycle, Docker, and runbook |
 | 01 | [System Overview](docs/01_SYSTEM_OVERVIEW.md) | High-level vision and end-to-end flow |
 | 02 | [Ingestion Engine](docs/02_INGESTION_ENGINE.md) | Document parsing and indexing pipeline |
 | 03 | [Node Intelligence](docs/03_NODE_INTELLIGENCE.md) | Planner, Retriever, Responder internals |

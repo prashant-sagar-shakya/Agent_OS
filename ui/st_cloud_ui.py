@@ -6,11 +6,22 @@ import uuid
 import logfire
 
 
+def _get_config(key: str, default: str | None = None) -> str | None:
+    try:
+        val = st.secrets.get(key)
+        if val:
+            return val
+    except Exception:
+        pass
+    return os.getenv(key) or default
+
+
 # Initialize Logfire
 try:
-    logfire.configure(token=st.secrets.get("LOGFIRE_TOKEN", os.getenv("LOGFIRE_TOKEN")))
+    _token = _get_config("LOGFIRE_TOKEN")
+    logfire.configure(token=_token, send_to_logfire="if-token-present")
     logfire.instrument_requests()   # propagates trace context to the FastAPI backend
-    LOGFIRE_STATUS = "Connected & Tracing"
+    LOGFIRE_STATUS = "Connected & Tracing" if _token else "Standby (No Token)"
 except Exception:
     LOGFIRE_STATUS = "Standby (No Token)"
 
@@ -38,7 +49,7 @@ with st.sidebar:
     st.title("🧠 Agent OS")
     st.markdown("---")
 
-    base_url = "http://localhost:8000"
+    base_url = (_get_config("BACKEND_URL", "http://localhost:8000") or "http://localhost:8000").rstrip("/")
 
     st.markdown("---")
     st.success(f"Logfire: {LOGFIRE_STATUS}")

@@ -6,7 +6,8 @@ load_dotenv()
 
 class Settings:
     # --- GEMINI EMBEDDINGS ---
-    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
 
     # --- VECTOR DB (QDRANT) ---
     QDRANT_URL = os.getenv("QDRANT_CLUSTER_ENDPOINT")
@@ -15,7 +16,8 @@ class Settings:
 
     # --- REASONING ENGINE (GROQ) ---
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-    GROQ_MODEL = "llama-3.3-70b-versatile"
+    GROQ_MODEL = (os.getenv("GROQ_MODEL") or "qwen/qwen3.8-27b").removeprefix("groq:")
+    GROQ_FAST_MODEL = (os.getenv("GROQ_FAST_MODEL") or "qwen/qwen3.8-27b").removeprefix("groq:")
     GROQ_FALLBACK_API_KEY = os.getenv("GROQ_FALLBACK_API_KEY")
 
     # --- LLM GATEWAY (PORTKEY) ---
@@ -25,15 +27,15 @@ class Settings:
 
     
     # --- OBSERVABILITY ---
-    LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "true")
+    LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING") or "true"
     LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
-    LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", "rag_scale_test")
-    LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT", "https://api.smith.langchain.com")
+    LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT") or "rag_scale_test"
+    LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT") or "https://api.smith.langchain.com"
 
 # Apply LangChain environment variables for automatic tracing
-os.environ["LANGCHAIN_TRACING_V2"] = os.getenv("LANGSMITH_TRACING", "true")
-os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGSMITH_API_KEY", "")
-os.environ["LANGCHAIN_PROJECT"] = os.getenv("LANGSMITH_PROJECT", "rag_scale_test")
-os.environ["LANGCHAIN_ENDPOINT"] = os.getenv("LANGSMITH_ENDPOINT", "https://api.smith.langchain.com")
+os.environ["LANGCHAIN_TRACING_V2"] = os.getenv("LANGSMITH_TRACING") or "true"
+os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGSMITH_API_KEY") or ""
+os.environ["LANGCHAIN_PROJECT"] = os.getenv("LANGSMITH_PROJECT") or "rag_scale_test"
+os.environ["LANGCHAIN_ENDPOINT"] = os.getenv("LANGSMITH_ENDPOINT") or "https://api.smith.langchain.com"
 
 settings = Settings()

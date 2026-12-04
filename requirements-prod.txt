@@ -26,6 +26,10 @@ qdrant-client==1.17.1
 FlashRank==0.2.10
 redis==7.4.0
 
+# --- GEMINI EMBEDDINGS ---
+langchain-google-genai>=4.0.0
+google-generativeai>=0.8.6
+
 # --- LANGCHAIN & AGENTIC ORCHESTRATION ---
 langchain==1.2.18
 langgraph==1.1.10
@@ -51,4 +55,6 @@ loguru==0.7.3
 python-pptx==1.0.2
 python-docx==1.2.0
 pypdf==6.11.0
+pdfplumber>=0.11.0
+unstructured>=0.18.0
 beautifulsoup4==4.14.3

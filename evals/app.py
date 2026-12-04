@@ -10,7 +10,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import logfire
-logfire.configure(token=os.getenv("LOGFIRE_TOKEN"), service_name="evals")
+logfire.configure(
+    token=os.getenv("LOGFIRE_TOKEN") or None,
+    service_name="evals",
+    send_to_logfire="if-token-present",
+)
 
 # ─────────────────────────────────────────────────────────────────────────────
 import asyncio

@@ -14,22 +14,36 @@ _model_type: str | None = None  # "gemini" or "fallback"
 # ── Model initialisation ───────────────────────────────────────────────────────
 
 def _probe_gemini():
-    """Try one embed call to verify Gemini is reachable. Returns model or None."""
-    try:
-        model = GoogleGenerativeAIEmbeddings(
-            model="models/gemini-embedding-2-preview",
-            google_api_key=settings.GEMINI_API_KEY,
-        )
-        model.embed_query("probe")
-        logfire.info("Gemini embeddings ready (gemini-embedding-2-preview, 3072-dim).")
-        return model
-    except Exception as e:
-        logfire.warning(f"Gemini probe failed: {e}. Will use sentence-transformers fallback.")
-        return None
+    """Try one embed call to verify Gemini is reachable. Retries briefly on 429."""
+    model = GoogleGenerativeAIEmbeddings(
+        model="models/gemini-embedding-2-preview",
+        google_api_key=settings.GEMINI_API_KEY,
+    )
+    for attempt in range(3):
+        try:
+            model.embed_query("probe")
+            logfire.info("Gemini embeddings ready (gemini-embedding-2-preview, 3072-dim).")
+            return model
+        except Exception as e:
+            err = str(e).lower()
+            is_rate_limit = any(x in err for x in ("429", "rate", "quota", "resource_exhausted"))
+            if is_rate_limit and attempt < 2:
+                wait = 5 * (attempt + 1)
+                logfire.warning(f"Gemini probe rate-limited — retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                logfire.warning(f"Gemini probe failed: {e}. Will try sentence-transformers fallback.")
+                return None
 
 
 def _load_fallback():
-    from sentence_transformers import SentenceTransformer
+    try:
+        from sentence_transformers import SentenceTransformer
+    except ImportError as e:
+        raise RuntimeError(
+            "Gemini embeddings failed (check GEMINI_API_KEY / quota) and local "
+            "sentence-transformers fallback is not installed in this container."
+        ) from e
     logfire.info("Loading sentence-transformers fallback (all-mpnet-base-v2, 768-dim).")
     return SentenceTransformer("all-mpnet-base-v2")
 

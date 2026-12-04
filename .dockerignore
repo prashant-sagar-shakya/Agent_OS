@@ -40,8 +40,8 @@ DATA/
 # Eval suite — runs locally only, not in Cloud Run
 evals/
 
-# Streamlit UI — runs locally, not served by Cloud Run
-ui/
+# Note: ui/ is excluded from backend image via COPY app/ ./app/ in Dockerfile,
+# and kept in build context so Dockerfile.ui can copy it.
 
 # Notebooks & docs — not needed at runtime
 notebooks/

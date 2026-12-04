@@ -3,7 +3,14 @@ from app.gateway import get_langchain_llm
 import logfire
 
 # Portkey-backed LLM: fallback + cache + retry — same .invoke() interface as ChatGroq
-llm = get_langchain_llm(feature="planner")
+_llm = None
+
+
+def _get_llm():
+    global _llm
+    if _llm is None:
+        _llm = get_langchain_llm(feature="planner")
+    return _llm
 
 def planner_node(state: AgentState):
     """
@@ -35,7 +42,7 @@ def planner_node(state: AgentState):
     """
     
     with logfire.span("🧠 Planner Decision"):
-        decision = llm.invoke(prompt).content.strip()
+        decision = _get_llm().invoke(prompt).content.strip()
         logfire.info(f"Intent identified: {decision}")
     
     if decision == "CONVERSATIONAL":

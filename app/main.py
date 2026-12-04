@@ -7,7 +7,11 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-logfire.configure(token=os.getenv("LOGFIRE_TOKEN"))
+_logfire_token = os.getenv("LOGFIRE_TOKEN") or None
+logfire.configure(
+    token=_logfire_token,
+    send_to_logfire="if-token-present",
+)
 
 # Now safe to import app modules - logfire is already active
 from fastapi import FastAPI, Response
@@ -24,6 +28,9 @@ app = FastAPI(title="Enterprise Agentic RAG API")
 
 @app.on_event("startup")
 def startup_event():
+    if not os.getenv("GROQ_API_KEY"):
+        logfire.warning("⚠️ GROQ_API_KEY is not set — NeMo Guardrails will be skipped until configured.")
+        return
     initialize_rails()
 
 class QueryRequest(BaseModel):
