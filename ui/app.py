@@ -70,15 +70,11 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --bg-canvas: #070A12;
-    --bg-surface: rgba(15, 23, 42, 0.72);
-    --bg-elevated: rgba(20, 29, 49, 0.85);
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --border-accent: rgba(99, 102, 241, 0.38);
-    --accent-indigo: #6366F1;
-    --accent-cyan: #22D3EE;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
+    --border-subtle: color-mix(in srgb, var(--text-color) 14%, transparent);
+    --border-accent: rgba(99, 102, 241, 0.42);
+    --text-muted: color-mix(in srgb, var(--text-color) 66%, transparent);
+    --surface-glass: color-mix(in srgb, var(--secondary-background-color) 84%, transparent);
+    --surface-card: color-mix(in srgb, var(--background-color) 65%, var(--secondary-background-color));
 }
 
 html, body, [class*="css"] {
@@ -89,8 +85,8 @@ code, pre, .mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
 }
 
-/* Hide default Streamlit chrome while keeping sidebar toggle usable */
-#MainMenu, footer, [data-testid="stDeployButton"], [data-testid="stStatusWidget"] {
+/* Hide Streamlit footer & Deploy button while keeping sidebar toggle and 3-dots MainMenu */
+footer, [data-testid="stDeployButton"] {
     display: none !important;
 }
 
@@ -101,11 +97,10 @@ header[data-testid="stHeader"] {
 
 .stApp {
     background:
-        radial-gradient(900px 360px at 50% -100px, rgba(99, 102, 241, 0.20), transparent 70%),
-        radial-gradient(700px 300px at 88% 12%, rgba(34, 211, 238, 0.09), transparent 65%),
-        radial-gradient(600px 280px at 12% 85%, rgba(16, 185, 129, 0.06), transparent 65%),
-        #070A12;
-    color: var(--text-primary);
+        radial-gradient(900px 360px at 50% -100px, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(700px 300px at 88% 12%, rgba(34, 211, 238, 0.08), transparent 65%),
+        var(--background-color);
+    color: var(--text-color);
 }
 
 /* Compact main container so landing screen fits cleanly in 1 viewport */
@@ -119,7 +114,7 @@ header[data-testid="stHeader"] {
 
 /* Sidebar styling */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B101D 0%, #070A12 100%);
+    background: var(--secondary-background-color);
     border-right: 1px solid var(--border-subtle);
 }
 
@@ -147,7 +142,7 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 }
 
 .side-card {
-    background: rgba(15, 23, 42, 0.78);
+    background: var(--surface-card);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 0.75rem 0.85rem;
@@ -162,8 +157,8 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 }
 
 .side-stat {
-    background: rgba(7, 10, 18, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.12);
+    background: color-mix(in srgb, var(--background-color) 72%, transparent);
+    border: 1px solid var(--border-subtle);
     border-radius: 9px;
     padding: 0.4rem 0.55rem;
 }
@@ -172,25 +167,25 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     font-size: 0.66rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #94A3B8;
+    color: var(--text-muted);
 }
 
 .side-stat-val {
     font-size: 0.84rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: var(--text-color);
     margin-top: 0.1rem;
 }
 
 .side-meta {
     font-size: 0.74rem;
-    color: #94A3B8;
+    color: var(--text-muted);
     line-height: 1.5;
 }
 
 .side-meta code {
-    color: #C7D2FE;
-    background: rgba(99, 102, 241, 0.14);
+    color: #6366F1;
+    background: rgba(99, 102, 241, 0.12);
     padding: 0.08rem 0.32rem;
     border-radius: 5px;
     font-size: 0.71rem;
@@ -205,10 +200,10 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     gap: 0.65rem;
     padding: 0.65rem 1rem;
     border-radius: 14px;
-    background: var(--bg-surface);
+    background: var(--surface-glass);
     border: 1px solid var(--border-subtle);
     backdrop-filter: blur(14px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     margin-bottom: 0.9rem;
 }
 
@@ -225,21 +220,22 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     display: grid;
     place-items: center;
     font-size: 1.05rem;
+    color: #FFFFFF;
     background: linear-gradient(135deg, #6366F1, #22D3EE);
-    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.38);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
 }
 
 .brand-name {
     font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: -0.015em;
-    color: #F8FAFC;
+    color: var(--text-color);
     line-height: 1.15;
 }
 
 .brand-sub {
     font-size: 0.72rem;
-    color: #94A3B8;
+    color: var(--text-muted);
 }
 
 .pill-row {
@@ -258,8 +254,8 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     font-size: 0.72rem;
     font-weight: 600;
     border: 1px solid var(--border-subtle);
-    background: rgba(15, 23, 42, 0.8);
-    color: #CBD5E1;
+    background: var(--surface-card);
+    color: var(--text-color);
     white-space: nowrap;
 }
 
@@ -278,21 +274,21 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 }
 
 .pill-online {
-    border-color: rgba(16, 185, 129, 0.36);
-    background: rgba(16, 185, 129, 0.11);
-    color: #6EE7B7;
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
 }
 
 .pill-offline {
     border-color: rgba(239, 68, 68, 0.42);
     background: rgba(239, 68, 68, 0.12);
-    color: #FCA5A5;
+    color: #EF4444;
 }
 
 .pill-model {
-    border-color: rgba(99, 102, 241, 0.36);
+    border-color: rgba(99, 102, 241, 0.4);
     background: rgba(99, 102, 241, 0.12);
-    color: #C7D2FE;
+    color: #6366F1;
 }
 
 /* Landing welcome hero — tuned to fit effortlessly in 1 viewport */
@@ -311,7 +307,7 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #A5B4FC;
+    color: #6366F1;
     border: 1px solid rgba(99, 102, 241, 0.35);
     background: rgba(99, 102, 241, 0.10);
     margin-bottom: 0.55rem;
@@ -323,13 +319,13 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
     letter-spacing: -0.03em;
     line-height: 1.15;
     margin: 0 auto 0.45rem auto;
-    background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 55%, #818CF8 100%);
+    background: linear-gradient(135deg, var(--text-color) 0%, #6366F1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .welcome-desc {
-    color: #94A3B8;
+    color: var(--text-muted);
     font-size: 0.90rem;
     max-width: 620px;
     margin: 0 auto 0.65rem auto;
@@ -346,22 +342,22 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 
 .stack-chip {
     font-size: 0.72rem;
-    color: #94A3B8;
+    color: var(--text-muted);
     padding: 0.2rem 0.55rem;
     border-radius: 8px;
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.12);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
 }
 
 /* Starter prompt buttons styled as modern cards (scoped to main area only) */
 [data-testid="stMainBlockContainer"] div[data-testid="stButton"] > button[kind="secondary"] {
-    background: linear-gradient(145deg, rgba(17, 24, 39, 0.85), rgba(15, 23, 42, 0.68));
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
     border-radius: 13px;
     padding: 0.72rem 0.95rem;
     text-align: left;
     justify-content: flex-start;
-    color: #E2E8F0;
+    color: var(--text-color);
     min-height: 66px;
     transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -369,9 +365,8 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 [data-testid="stMainBlockContainer"] div[data-testid="stButton"] > button[kind="secondary"]:hover {
     transform: translateY(-2px);
     border-color: rgba(99, 102, 241, 0.55);
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(20, 29, 53, 0.88));
+    background: color-mix(in srgb, #6366F1 10%, var(--secondary-background-color));
     box-shadow: 0 10px 24px rgba(99, 102, 241, 0.16);
-    color: #FFFFFF;
 }
 
 [data-testid="stMainBlockContainer"] div[data-testid="stButton"] > button[kind="secondary"] p {
@@ -383,9 +378,10 @@ section[data-testid="stSidebar"] div[data-testid="stDownloadButton"] > button {
 div[data-testid="stButton"] > button[kind="primary"] {
     background: linear-gradient(135deg, #4F46E5, #6366F1);
     border: 1px solid rgba(129, 140, 248, 0.45);
+    color: #FFFFFF;
     border-radius: 11px;
     font-weight: 600;
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.26);
 }
 
 /* Route badges inside chat replies */
@@ -397,33 +393,33 @@ div[data-testid="stButton"] > button[kind="primary"] {
 }
 
 .badge-tech {
-    border-color: rgba(56, 189, 248, 0.36);
-    background: rgba(56, 189, 248, 0.12);
-    color: #7DD3FC;
+    border-color: rgba(14, 165, 233, 0.38);
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284C7;
 }
 
 .badge-mem {
-    border-color: rgba(167, 139, 250, 0.36);
-    background: rgba(167, 139, 250, 0.12);
-    color: #DDD6FE;
+    border-color: rgba(139, 92, 246, 0.38);
+    background: rgba(139, 92, 246, 0.12);
+    color: #7C3AED;
 }
 
 .badge-guard {
     border-color: rgba(245, 158, 11, 0.42);
     background: rgba(245, 158, 11, 0.14);
-    color: #FCD34D;
+    color: #D97706;
 }
 
 .badge-cache {
     border-color: rgba(16, 185, 129, 0.42);
     background: rgba(16, 185, 129, 0.14);
-    color: #6EE7B7;
+    color: #059669;
 }
 
 /* Chat message cards */
 div[data-testid="stChatMessage"] {
-    background: rgba(13, 19, 34, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.12);
+    background: var(--surface-glass);
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
     padding: 0.85rem 1rem;
     margin-bottom: 0.65rem;
@@ -432,14 +428,14 @@ div[data-testid="stChatMessage"] {
 
 /* Source evidence cards */
 .source-card {
-    background: rgba(7, 10, 18, 0.82);
-    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
     border-left: 3px solid #6366F1;
     border-radius: 10px;
     padding: 0.72rem 0.9rem;
     margin-bottom: 0.5rem;
     font-size: 0.83rem;
-    color: #CBD5E1;
+    color: var(--text-color);
     line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-word;
@@ -452,22 +448,22 @@ div[data-testid="stChatMessage"] {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #A5B4FC;
+    color: #6366F1;
     margin-bottom: 0.32rem;
 }
 
 /* Chat input bar polish */
 [data-testid="stBottomBlockContainer"] {
-    background: linear-gradient(180deg, transparent 0%, #070A12 32%) !important;
+    background: linear-gradient(180deg, transparent 0%, var(--background-color) 35%) !important;
     padding-top: 0.5rem !important;
     padding-bottom: 0.85rem !important;
 }
 
 [data-testid="stChatInput"] > div {
-    background: rgba(15, 23, 42, 0.92) !important;
-    border: 1px solid rgba(99, 102, 241, 0.35) !important;
+    background: var(--secondary-background-color) !important;
+    border: 1px solid rgba(99, 102, 241, 0.38) !important;
     border-radius: 14px !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
 }
 
 /* Mobile & Tablet responsiveness */
@@ -604,14 +600,14 @@ with st.sidebar:
     st.markdown(
         f"""
 <div style="margin-bottom: 0.35rem;">
-  <div style="font-size: 1.05rem; font-weight: 800; color: #F8FAFC;">🧠 Agent OS</div>
-  <div style="font-size: 0.72rem; color: #94A3B8;">Production Control Center</div>
+  <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-color);">🧠 Agent OS</div>
+  <div style="font-size: 0.72rem; color: var(--text-muted);">Production Control Center</div>
 </div>
 <div class="side-card">
   <div class="side-grid">
     <div class="side-stat">
       <div class="side-stat-label">Backend</div>
-      <div class="side-stat-val" style="color: {'#6EE7B7' if backend_ok else '#FCA5A5'};">
+      <div class="side-stat-val" style="color: {'#10B981' if backend_ok else '#EF4444'};">
         {'● Online' if backend_ok else '● Offline'}
       </div>
     </div>
