@@ -63,10 +63,15 @@ def generate_node(state: AgentState):
                 temperature=0.1
             )
             content = response.choices[0].message.content
+            provider = getattr(response, "_provider", "groq")
             cache_status = extract_cache_status(response)
             is_cache_hit = cache_status == "HIT"
 
-            if is_cache_hit:
+            if provider == "gemini":
+                logfire.info("✨ Response synthesised via Gemini fallback.")
+                plan_update = state["plan"] + ["Fallback: Gemini ✨"]
+                status = "Response generated via Gemini fallback."
+            elif is_cache_hit:
                 logfire.info("⚡ Gateway Cache Hit — response served from Portkey cache.")
                 plan_update = state["plan"] + ["Cache: Hit ⚡"]
                 status = "Cache hit — instant response."

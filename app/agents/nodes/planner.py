@@ -1,5 +1,5 @@
 from app.agents.state import AgentState
-from app.gateway import get_langchain_llm
+from app.gateway import get_langchain_llm, extract_text_content
 import logfire
 
 # Portkey-backed LLM: fallback + cache + retry — same .invoke() interface as ChatGroq
@@ -42,7 +42,8 @@ def planner_node(state: AgentState):
     """
     
     with logfire.span("🧠 Planner Decision"):
-        decision = _get_llm().invoke(prompt).content.strip()
+        raw_content = _get_llm().invoke(prompt).content
+        decision = extract_text_content(raw_content).strip()
         logfire.info(f"Intent identified: {decision}")
     
     if decision == "CONVERSATIONAL":

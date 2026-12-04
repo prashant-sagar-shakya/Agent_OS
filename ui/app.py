@@ -416,6 +416,12 @@ div[data-testid="stButton"] > button[kind="primary"] {
     color: #059669;
 }
 
+.badge-gemini {
+    border-color: rgba(99, 102, 241, 0.42);
+    background: rgba(99, 102, 241, 0.14);
+    color: #6366F1;
+}
+
 /* Chat message cards */
 div[data-testid="stChatMessage"] {
     background: var(--surface-glass);
@@ -520,8 +526,11 @@ def classify_route(thought_process: list[str]) -> tuple[str, str]:
 def render_meta_strip(thought_process: list[str], latency_s: float | None, sources_count: int):
     route_label, route_cls = classify_route(thought_process)
     has_cache_hit = any("cache: hit" in s.lower() for s in thought_process)
+    used_gemini = any("fallback: gemini" in s.lower() for s in thought_process)
 
     pills = [f'<span class="pill {route_cls}">{html.escape(route_label)}</span>']
+    if used_gemini:
+        pills.append('<span class="pill badge-gemini">✨ Gemini Fallback</span>')
     if has_cache_hit:
         pills.append('<span class="pill badge-cache">⚡ Cache Hit</span>')
     if sources_count > 0:
