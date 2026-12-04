@@ -1,0 +1,53 @@
+[project]
+name = "8hr-marathon"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "prashant-sagar-shakya", email = "prashantshakya43602003@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "deepeval>=4.3.7",
+    "fastapi>=0.165.1",
+    "flashrank>=0.2.10",
+    "google-generativeai>=0.8.6",
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-google-genai>=4.3.7",
+    "langchain-google-vertexai>=3.3.0",
+    "langchain-groq>=1.2.1",
+    "langchain-nvidia-ai-endpoints>=1.5.0",
+    "langchain-openai>=1.8.6",
+    "langfuse>=5.3.0",
+    "langgraph>=1.2.25",
+    "langsmith>=0.16.7",
+    "logfire[fastapi,requests]>=6.1.0",
+    "loguru>=0.8.0",
+    "nemoguardrails>=0.23.0",
+    "nest-asyncio>=1.6.0",
+    "numpy>=2.5.5",
+    "pdfplumber>=0.11.11",
+    "portkey-ai>=2.3.4",
+    "pydantic>=2.0.0",
+    "pypdf>=7.2.0",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "python-pptx>=1.0.2",
+    "pytz>=2026.6",
+    "qdrant-client>=1.20.0",
+    "ragas>=0.3.1",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "unstructured>=0.27.39",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+8hr-marathon = "8hr_marathon:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
